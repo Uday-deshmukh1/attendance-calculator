@@ -60,9 +60,19 @@ Open `index.html` in a browser.
 
 The core challenge is translating an attendance rule into integer decisions without rounding errors at the threshold. The project demonstrates arithmetic reasoning, input validation and clear feedback through a small, inspectable implementation.
 
+## Regression tests
+
+With Node.js 24 installed, run:
+
+    node --test tests/calculator.test.cjs
+
+No package installation is needed. Tests reject fractional, blank and unsafe counts; verify the 100% case; and check minimal integer decisions for 15,450 attendance scenarios. Count inputs are limited to one billion and targets to whole percentages from 1 to 100, keeping intermediate arithmetic exact.
+
+The calculation uses integer percentage products before division to avoid floating-point boundary errors such as recommending two classes instead of one for 3/4 attendance with an 80% target.
+
 ## Next improvements
 
-- Add automated boundary tests for target percentages and invalid input.
+- Add subject-specific target presets.
 - Support subject-wise records and saved scenarios.
 - Improve keyboard and screen-reader feedback.
 

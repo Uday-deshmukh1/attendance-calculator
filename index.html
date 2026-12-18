@@ -11,7 +11,7 @@
         <h1>75attendance Calculator</h1>
         <p class="developer-name">Project Developer: Uday Deshmukh</p>
         <p class="description">Find out the number of days you can bunk while still maintaining 75% attendance or the number of days you should attend to attain 75% attendance.</p>
-        
+
         <div class="input-group">
             <label for="percentage">Percentage Required</label>
             <select id="percentage">
@@ -21,20 +21,20 @@
                 <option value="100">100%</option>
             </select>
         </div>
-        
+
         <div class="input-group">
             <label for="present">Present</label>
-            <input type="number" id="present" min="0" value="0">
+            <input type="number" id="present" min="0" max="1000000000" step="1" value="0">
         </div>
-        
+
         <div class="input-group">
             <label for="total">Total</label>
-            <input type="number" id="total" min="1" value="1">
+            <input type="number" id="total" min="1" max="1000000000" step="1" value="1">
         </div>
-        
+
         <button id="calculate">Calculate</button>
-        
-        <div id="result" class="result">
+
+        <div id="result" class="result" role="status" aria-live="polite">
             <p class="result-text">Enter your attendance details and click calculate</p>
             <p class="attendance-info"></p>
             <p class="attendance-info"></p>

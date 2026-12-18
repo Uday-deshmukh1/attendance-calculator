@@ -1,26 +1,27 @@
 document.getElementById('calculate').addEventListener('click', calculateAttendance);
 
 function calculateAttendance() {
-    const requiredPercentage = parseFloat(document.getElementById('percentage').value) / 100;
-    const present = parseInt(document.getElementById('present').value);
-    const total = parseInt(document.getElementById('total').value);
+    const target = Number(document.getElementById('percentage').value);
+    const requiredPercentage = target / 100;
+    const presentInput = document.getElementById('present').value.trim();
+    const totalInput = document.getElementById('total').value.trim();
+    const present = Number(presentInput);
+    const total = Number(totalInput);
     const resultDiv = document.getElementById('result');
     const resultText = document.querySelector('.result-text');
     const attendanceInfo = document.querySelectorAll('.attendance-info');
-    
-    // Input validation
-    if (isNaN(present) || isNaN(total) || present < 0 || total <= 0 || present > total) {
-        resultText.textContent = "Please enter valid numbers. Present days should be between 0 and total days.";
+
+    if (!presentInput || !totalInput || !Number.isInteger(present) || !Number.isInteger(total) || present < 0 || total <= 0 || present > total || total > 1000000000 || !Number.isInteger(target) || target <= 0 || target > 100) {
+        resultText.textContent = "Please enter valid whole class counts (up to 1,000,000,000). Present must be between 0 and total; the target must be a whole percentage from 1 to 100.";
         attendanceInfo[0].textContent = '';
         attendanceInfo[1].textContent = '';
         return;
     }
-    
+
     const currentPercent = (present / total) * 100;
     const resultContainer = document.querySelector('.result');
     resultContainer.style.display = 'block';
-    
-    // Handle 100% case separately
+
     if (requiredPercentage === 1) {
         if (present === total) {
             resultText.textContent = "You can bunk for 0 more days.";
@@ -34,35 +35,31 @@ function calculateAttendance() {
         }
         return;
     }
-    
-    // Calculate for regular percentages
-    if (currentPercent >= requiredPercentage * 100) {
-        // Case 1: Can bunk days
-        const x = Math.floor((present / requiredPercentage) - total);
+
+    if (present * 100 >= target * total) {
+        const x = Math.floor((present * 100 - target * total) / target);
         const futureTotal = total + x;
         const futureAttendance = (present / futureTotal) * 100;
-        
+
         resultText.textContent = `You can bunk for ${x} more days.`;
         attendanceInfo[0].textContent = `Current Attendance: ${present}/${total} → ${currentPercent.toFixed(2)}%`;
         attendanceInfo[1].textContent = `Attendance Then: ${present}/${futureTotal} → ${futureAttendance.toFixed(2)}%`;
         attendanceInfo[1].classList.add('highlight');
     } else {
-        // Case 2: Need to attend more days
-        const numerator = (requiredPercentage * total) - present;
-        const denominator = 1 - requiredPercentage;
+        const numerator = target * total - 100 * present;
+        const denominator = 100 - target;
         const x = Math.ceil(numerator / denominator);
         const futureTotal = total + x;
         const futurePresent = present + x;
         const futureAttendance = (futurePresent / futureTotal) * 100;
-        
-        resultText.textContent = `You need to attend ${x} more classes to attain ${requiredPercentage * 100}% attendance.`;
+
+        resultText.textContent = `You need to attend ${x} more classes to attain ${target}% attendance.`;
         attendanceInfo[0].textContent = `Current Attendance: ${present}/${total} → ${currentPercent.toFixed(2)}%`;
         attendanceInfo[1].textContent = `Attendance Required: ${futurePresent}/${futureTotal} → ${futureAttendance.toFixed(2)}%`;
         attendanceInfo[1].classList.add('highlight');
     }
 }
 
-// Initialize with sample values
 document.getElementById('present').value = 100;
 document.getElementById('total').value = 100;
 calculateAttendance();

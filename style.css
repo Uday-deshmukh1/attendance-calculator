@@ -122,8 +122,6 @@ button:active {
     color: #64ffda;
     font-weight: 500;
 }
-
-/* For the GitHub icon in the header */
 .github-icon {
     display: inline-block;
     width: 24px;
